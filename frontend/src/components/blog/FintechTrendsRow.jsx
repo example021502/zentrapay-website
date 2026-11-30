@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import ScrollableRow from "./ScrollableRow";
+import { CardSkeletonGroup } from "../ui/Skeletons";
 import { formatDate, imgPlaceholder } from "./blogUtils";
 
 /**
@@ -7,8 +8,19 @@ import { formatDate, imgPlaceholder } from "./blogUtils";
  * id, title, topic, summary, content, cover_image_url,
  * read_time_minutes, is_featured, published_at, created_at
  */
-export default function FintechTrendsRow({ trends = [] }) {
+export default function FintechTrendsRow({ trends = [], loading = false }) {
   if (trends.length === 0) return null;
+
+  if (loading) {
+    return (
+      <div className="w-full py-16 px-6 bg-gray-50 flex flex-col justify-center items-center space-y-20">
+        <CardSkeletonGroup
+          count={3}
+          className="w-full max-w-7xl flex gap-6 overflow-hidden"
+        />
+      </div>
+    );
+  }
 
   return (
     <ScrollableRow
@@ -36,6 +48,10 @@ export default function FintechTrendsRow({ trends = [] }) {
               src={trend.cover_image_url || imgPlaceholder}
               onError={(e) => (e.currentTarget.src = imgPlaceholder)}
               alt={trend.title}
+              loading="lazy"
+              decoding="async"
+              width={300}
+              height={96}
               className="w-full h-full object-cover"
             />
             {trend.is_featured && (

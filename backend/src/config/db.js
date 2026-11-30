@@ -1,19 +1,26 @@
-require("dotenv").config();
-const { Pool } = require("pg");
 
-const pool = new Pool({
-  host: process.env.PGHOST,
-  port: Number(process.env.PGPORT) || 5432,
-  user: process.env.PGUSER,
-  password: process.env.PGPASSWORD,
-  database: process.env.PGDATABASE,
+// Load local .env variables when running locally outside hosted environments
+import "dotenv/config";
+import postgres from "postgres";
+
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error("DATABASE_URL is not set");
+}
+
+// Configure SSL for Supabase and keep connection count small for serverless/pooled use
+const sql = postgres(connectionString, {
+  ssl: "require",
+  max: 5,
+  idle_timeout: 20,
+  connect_timeout: 10,
 });
 
-pool.on("error", (err) => {
-  console.error("Unexpected PostgreSQL client error", err);
-});
+// Helper supporting parameterized text queries ($1, $2...) for existing callers
+export async function query(text, params = []) {
+  const rows = await sql.unsafe(text, params);
+  return { rows, rowCount: rows.length };
+}
 
-module.exports = {
-  pool,
-  query: (text, params) => pool.query(text, params),
-};
+export default sql;

@@ -5,6 +5,41 @@
     <link rel="icon" type="image/svg+xml" href="/zentrapay.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>zentrapay.org</title>
+
+    <!-- SEO: Lighthouse checks for a description and a real h1 on the page. -->
+    <meta
+      name="description"
+      content="Zentrapay delivers secure, fast and borderless mobile payments for Africa. Download the app to manage multi-currency wallets, cross-border transfers and payments in real time."
+    />
+
+    <!-- Open Graph / Twitter, so shared links render a card instead of a bare URL. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zentrapay" />
+    <meta property="og:title" content="Zentrapay — Empowering Africa's Financial Future" />
+    <meta
+      property="og:description"
+      content="Secure, fast and borderless mobile payments built for Africa."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Warm the connections to the image hosts and the API before the browser
+         discovers them mid-page. This removes the DNS + TLS handshake from the
+         critical path, which is a large part of the LCP for the hero image. -->
+    <link rel="preconnect" href="https://i.ibb.co" crossorigin />
+    <link rel="dns-prefetch" href="https://i.ibb.co" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+
+    <!-- The hero image IS the Largest Contentful Paint element. Preloading it
+         starts the 191 kB download during HTML parse instead of waiting for
+         React to hydrate and inject the <img>, which is the single biggest LCP
+         win available. It matches the fetchPriority="high" on that <img>. -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://i.ibb.co/v491NQ5x/935e7c6d690bce53a3383c7549a05714-removebg-preview.png"
+      fetchpriority="high"
+    />
   </head>
   <body>
     <div id="root"></div>

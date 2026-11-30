@@ -33,6 +33,10 @@ export default function NewsRow({ posts = [] }) {
               src={post.cover_image_url || imgPlaceholder}
               onError={(e) => (e.currentTarget.src = imgPlaceholder)}
               alt={post.title}
+              loading="lazy"
+              decoding="async"
+              width={300}
+              height={96}
               className="w-full h-full object-cover"
             />
           </div>

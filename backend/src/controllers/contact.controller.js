@@ -59,12 +59,14 @@ async function submitContactMessage(req, res, next) {
     );
 
     res.status(201).json({
+      success: true,
       message: "Message received. Our team will get back to you shortly.",
       id: result.rows[0].id,
       createdAt: result.rows[0].created_at,
     });
   } catch (err) {
-    next(err);
+    console.log(`ERROR:: ${err.message}`)
+    res.status(500).json({ success: false, error: "An error occurred while submitting your message." });
   }
 }
 

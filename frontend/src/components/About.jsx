@@ -100,6 +100,10 @@ export default function About() {
         >
           <img
             src={"https://i.ibb.co/nqVM6pXZ/a4df22d5df3a19ea8a65655462b1c1dc.jpg"}
+            loading="lazy"
+            decoding="async"
+            width={752}
+            height={564}
             onError={(e) => e.currentTarget.src = imgPlaceholder}
             alt="Zentrapay team"
             className="rounded-xl object-cover max-h-[450px] w-full"
@@ -173,6 +177,8 @@ export default function About() {
                       src={member.profile_image_url}
                       onError={(e) => e.currentTarget.src = imgPlaceholder}
                       alt={member.first_name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -278,6 +284,8 @@ export default function About() {
                     src={item.image_url}
                     onError={(e) => e.currentTarget.src = imgPlaceholder}
                     alt={item.heading}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -347,6 +355,8 @@ export default function About() {
                       transition={{ duration: 0.4, type: "tween" }}
                       src={collab.image_url || imgPlaceholder}
                       alt={collab.heading}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -442,6 +452,10 @@ export default function About() {
                     <img
                       src={item.image_url || imgPlaceholder}
                       alt={item.heading}
+                      loading="lazy"
+                      decoding="async"
+                      width={480}
+                      height={270}
                       className="w-full sm:w-48 aspect-video sm:aspect-square object-cover rounded-xl shrink-0"
                     />
                     <div className="flex flex-col text-left">

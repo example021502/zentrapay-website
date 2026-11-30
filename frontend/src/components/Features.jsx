@@ -73,6 +73,10 @@ export default function Features() {
         >
           <img
             src={"https://i.ibb.co/DPtScC4Y/image.png"}
+            loading="lazy"
+            decoding="async"
+            width={1200}
+            height={800}
             onError={(e) => e.currentTarget.src = imgPlaceholder}
             alt="Zentrapay features overview"
             className="rounded-lg shadow-lg object-cover w-full h-[240px] sm:h-[300px] lg:h-[360px]"
@@ -138,6 +142,8 @@ export default function Features() {
                     src={feature.image_url}
                     onError={(e) => e.currentTarget.src = imgPlaceholder}
                     alt={feature.title || feature.heading}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -224,6 +230,13 @@ export default function Features() {
                   <img
                     src={selectedFeature.image_url}
                     alt={selectedFeature.title || selectedFeature.heading}
+                    // Rendered only after a click, so it can never delay the
+                    // page; the intrinsic 16:9 box still prevents a reflow
+                    // when the modal paints.
+                    width={800}
+                    height={450}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full opacity-80 h-full object-contain"
                   />
                   <button
