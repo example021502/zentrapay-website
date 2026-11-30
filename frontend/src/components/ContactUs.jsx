@@ -72,11 +72,17 @@ export default function Contact() {
     setIsSubmitting(true);
     setSubmitError(null);
     try {
-      await submitContactMessage(formData);
+      const response = await submitContactMessage(formData);
+      if (!response.success) {
+        setIsSubmitted(false);
+        setSubmitError(response.error || "Something went wrong. Please try again.");
+        return;
+      }
       setIsSubmitted(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
-      setSubmitError(err.message || "Something went wrong. Please try again.");
+      console.log(`ERROR:: ${err.message}`);
+      setSubmitError("Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

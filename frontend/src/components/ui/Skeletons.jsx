@@ -106,3 +106,81 @@ export function InfoRowSkeleton({ count = 3 }) {
     </div>
   );
 }
+
+/**
+ * A stat card: round icon on a tinted disc, a big number and a caption.
+ * Mirrors the shape of the "downloads / active users" tiles on Home.
+ */
+export function StatSkeleton({ count = 2 }) {
+  return (
+    <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-6">
+      {Array.from({ length: count }).map((_, i) => (
+        <div key={i} className="flex flex-row items-center gap-3">
+          <div className="w-10 h-10 shrink-0">
+            <RoundShape color={COLOR} className={PULSE} />
+          </div>
+          <div className="flex flex-col items-start gap-2">
+            <TextRow color={COLOR} className={`${PULSE} rounded`} style={{ width: "72px", height: "1.2em" }} />
+            <TextRow color={COLOR} className={`${PULSE} rounded`} style={{ width: "108px", height: "0.8em" }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * A bordered panel with a round icon and two lines of text — the "Why People
+ * Love ZentraPay?" highlight cards.
+ */
+export function HighlightCardSkeleton({ count = 3 }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full">
+      {Array.from({ length: count }).map((_, i) => (
+        <div
+          key={i}
+          className="bg-white border border-gray-200 rounded-xl p-6 shadow-lg"
+        >
+          <div className="w-12 h-12 mx-auto mb-4">
+            <RoundShape color={COLOR} className={PULSE} />
+          </div>
+          <TextRow color={COLOR} className={`${PULSE} rounded mx-auto`} style={{ width: "65%", height: "1.2em" }} />
+          <div className="mt-3 space-y-2">
+            <TextRow color={COLOR} className={`${PULSE} rounded`} style={{ width: "100%" }} />
+            <TextRow color={COLOR} className={`${PULSE} rounded`} style={{ width: "88%" }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A text block shaped like the device-features checklist panel. */
+export function DevicePanelSkeleton() {
+  return (
+    <div className="w-full flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
+        <TextRow color={COLOR} className={`${PULSE} rounded mx-auto`} style={{ width: "70%", height: "1.4em" }} />
+        <TextRow color={COLOR} className={`${PULSE} rounded mx-auto`} style={{ width: "45%", height: "1.4em" }} />
+      </div>
+      <ChecklistSkeleton count={4} />
+    </div>
+  );
+}
+
+/** A two-column hero-style block: a large media box beside some text lines. */
+export function ShowcaseSkeleton({ reverse = false }) {
+  return (
+    <div className="w-full md:w-1/2 flex flex-col gap-5">
+      <div className="w-full max-w-md mx-auto aspect-square rounded-lg overflow-hidden bg-gray-100">
+        <RectShape color={COLOR} className={PULSE} />
+      </div>
+      {!reverse && (
+        <div className="space-y-2 w-full max-w-md mx-auto">
+          <TextRow color={COLOR} className={`${PULSE} rounded`} style={{ width: "100%" }} />
+          <TextRow color={COLOR} className={`${PULSE} rounded`} style={{ width: "70%" }} />
+        </div>
+      )}
+    </div>
+  );
+}

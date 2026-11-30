@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import ScrollableRow from "./ScrollableRow";
 import { formatDate } from "./blogUtils";
+import { CardSkeletonGroup } from "../ui/Skeletons";
 
 /**
  * Renders the `app_tutorials` table:
@@ -8,8 +9,19 @@ import { formatDate } from "./blogUtils";
  *
  * No image column here either, so the card leads with its category tag.
  */
-export default function AppTutorialsRow({ tutorials = [] }) {
+export default function AppTutorialsRow({ tutorials = [], loading }) {
   if (tutorials.length === 0) return null;
+
+  if (loading) {
+    return (
+      <div className="w-full py-16 px-6 bg-gray-50 flex flex-col justify-center items-center space-y-20">
+        <CardSkeletonGroup
+          count={3}
+          className="w-full max-w-7xl flex gap-6 overflow-hidden"
+        />
+      </div>
+    );
+  }
 
   return (
     <ScrollableRow

@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import ScrollableRow from "./ScrollableRow";
+import { CardSkeletonGroup } from "../ui/Skeletons";
+
 import { formatDate, formatPlatform, parseChangelog } from "./blogUtils";
 
 const platformStyles = {
@@ -16,8 +18,19 @@ const platformStyles = {
  * There is no image column, so the top of the card is a version banner
  * instead of a photo.
  */
-export default function AppUpdatesRow({ updates = [] }) {
+export default function AppUpdatesRow({ updates = [], loading = false }) {
   if (updates.length === 0) return null;
+
+  if (loading) {
+    return (
+      <div className="w-full py-16 px-6 bg-gray-50 flex flex-col justify-center items-center space-y-20">
+        <CardSkeletonGroup
+          count={3}
+          className="w-full max-w-7xl flex gap-6 overflow-hidden"
+        />
+      </div>
+    );
+  }
 
   return (
     <ScrollableRow

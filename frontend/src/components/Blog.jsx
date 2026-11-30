@@ -26,17 +26,17 @@ export default function Blog() {
     return () => localStorage.removeItem("draftForm");
   }, []);
 
-  if (isLoading) {
-    return (
-      <div className="w-full py-16 px-6 bg-gray-50 flex flex-col justify-center items-center space-y-20">
-        <CardSkeletonGroup
-          count={3}
-          className="w-full max-w-7xl flex gap-6 overflow-hidden"
-        />
-        {isSlow && <ConnectionNotice className="mt-2" />}
-      </div>
-    );
-  }
+  // if (isLoading) {
+  //   return (
+  //     <div className="w-full py-16 px-6 bg-gray-50 flex flex-col justify-center items-center space-y-20">
+  //       <CardSkeletonGroup
+  //         count={3}
+  //         className="w-full max-w-7xl flex gap-6 overflow-hidden"
+  //       />
+  //       {isSlow && <ConnectionNotice className="mt-2" />}
+  //     </div>
+  //   );
+  // }
 
   if (hasError) {
     return (
@@ -49,9 +49,9 @@ export default function Blog() {
   return (
     <div className="w-full sm:py-8 px-4 py-4 bg-primary flex flex-col justify-center items-center space-y-10">
       {/* {isLoading && } */}
-      <AppUpdatesRow updates={appUpdates} />
-      <AppTutorialsRow tutorials={appTutorials} />
-      <FintechTrendsRow trends={fintechTrends} />
+      <AppUpdatesRow updates={appUpdates} loading={isLoading} />
+      <AppTutorialsRow tutorials={appTutorials} loading={isLoading} />
+      <FintechTrendsRow trends={fintechTrends} loading={isLoading} />
       <NewsRow posts={news} />
 
       {!appUpdates.length &&

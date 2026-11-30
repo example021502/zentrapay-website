@@ -40,6 +40,11 @@ export default function Header() {
           <img
             src={imgSrc ?? imgPlaceholder}
             alt="logo"
+            // Above the fold, so it must load eagerly, but the intrinsic 40x40
+            // stops the header row shifting once the bitmap arrives.
+            width={40}
+            height={40}
+            decoding="async"
             className="h-10 w-10 rounded-full object-cover flex items-center justify-center"
           />
           <h1 className="text-lg font-bold">ZentrapPay</h1>

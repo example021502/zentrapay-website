@@ -12,6 +12,11 @@ import {
   Zap,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import {
+  HighlightCardSkeleton,
+  StatSkeleton,
+  TestimonialSkeleton,
+} from "./ui/Skeletons";
 import { useNavigate } from "react-router-dom";
 import { getHome } from "../lib/api";
 
@@ -155,6 +160,13 @@ export default function Home() {
               }
               onError={(e) => e.currentTarget.src = imgPlaceholder}
               alt="Zentrapay mobile app"
+              // LCP element: eager + high priority, and the intrinsic 577x433
+              // lets the browser reserve the box so the hero does not shift.
+              width={577}
+              height={433}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="w-80 md:w-96 lg:w-md rounded-lg h-auto object-contain drop-shadow-2xl"
             />
           </motion.div>
@@ -194,7 +206,7 @@ export default function Home() {
           </p>
           {/* {error && <p className="text-red-500 text-sm mb-4">{error}</p>} */}
           {isLoading ? (
-            <p className="text-gray-400 text-sm">Loading...</p>
+            <HighlightCardSkeleton count={3} />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
               {highlights.map((feature, i) => (
@@ -246,6 +258,9 @@ export default function Home() {
                 "https://i.ibb.co/cKZGJMrG/new.png"
               }
               loading="lazy"
+              decoding="async"
+              width={445}
+              height={452}
               onError={(e) => e.currentTarget.src = imgPlaceholder}
               alt="Device showcase"
               className="w-full max-w-md mx-auto object-cover rounded-lg"
@@ -263,34 +278,56 @@ export default function Home() {
               <br />
               to Manage Zentrapay
             </h2>
-            {app_highlights.map((d, i) => (
-              <div key={d.id ?? i} className="flex gap-4 items-start">
-                <div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white shrink-0">
-                  ✓
-                </div>
-                <p className="text-sm leading-relaxed text-left">
-                  {d.description}
-                </p>
+            {isLoading ? (
+              <div className="space-y-6 w-full" aria-hidden="true">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div key={i} className="flex gap-4 items-start">
+                    <div className="w-10 h-10 shrink-0 rounded-full bg-white/20" />
+                    <div className="flex-1 pt-2 space-y-2">
+                      <div
+                        className="h-3 rounded bg-white/20"
+                        style={{ width: `${88 - i * 9}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            ) : (
+              app_highlights.map((d, i) => (
+                <div key={d.id ?? i} className="flex gap-4 items-start">
+                  <div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white shrink-0">
+                    ✓
+                  </div>
+                  <p className="text-sm leading-relaxed text-left">
+                    {d.description}
+                  </p>
+                </div>
+              ))
+            )}
           </motion.div>
         </div>
       </section>
       <div className="mx-auto p-4 m-4 -mt-10 rounded-xl gap-6 bg-primary shadow-lg flex flex-col sm:flex-row items-center justify-center">
-        <div className="gap-3 flex flex-row items-center justify-start">
-          <Users className="p-1 w-10 h-10 rounded-lg bg-secondary text-white font-light stroke-1 shrink-0" />
-          <div className="flex flex-col items-start justify-center">
-            <p className="font-bold text-xl">120,000+</p>
-            <p className="font-lighter text-sm">Active users</p>
-          </div>
-        </div>
-        <div className="gap-3 flex flex-row items-center justify-start">
-          <Download className="p-1 w-10 h-10 rounded-lg bg-secondary text-white font-light stroke-1 shrink-0" />
-          <div className="flex flex-col items-start justify-center">
-            <p className="font-bold text-xl">23,947</p>
-            <p className="font-lighter text-sm">Downloads this month</p>
-          </div>
-        </div>
+        {isLoading ? (
+          <StatSkeleton count={2} />
+        ) : (
+          <>
+            <div className="gap-3 flex flex-row items-center justify-start">
+              <Users className="p-1 w-10 h-10 rounded-lg bg-secondary text-white font-light stroke-1 shrink-0" />
+              <div className="flex flex-col items-start justify-center">
+                <p className="font-bold text-xl">120,000+</p>
+                <p className="font-lighter text-sm">Active users</p>
+              </div>
+            </div>
+            <div className="gap-3 flex flex-row items-center justify-start">
+              <Download className="p-1 w-10 h-10 rounded-lg bg-secondary text-white font-light stroke-1 shrink-0" />
+              <div className="flex flex-col items-start justify-center">
+                <p className="font-bold text-xl">23,947</p>
+                <p className="font-lighter text-sm">Downloads this month</p>
+              </div>
+            </div>
+          </>
+        )}
       </div>
       {/* Testimonials Carousel Section */}
       <section
@@ -308,6 +345,10 @@ export default function Home() {
               src={
                 "https://i.ibb.co/QFS4YfVX/6a1e5ebe53a9da833097e0c30b75af60.jpg"
               }
+              loading="lazy"
+              decoding="async"
+              width={612}
+              height={612}
               onError={(e) => e.currentTarget.src = imgPlaceholder}
               alt="Phone mockups"
               className="max-w-100 w-full object-contain rounded-lg"
@@ -320,8 +361,11 @@ export default function Home() {
             className="w-full md:w-1/2"
           >
             <h2 className="text-3xl font-bold mb-4 text-center">Transformative Impact</h2>
-            {testimonials.length > 0 && (
-              <>
+            {isLoading ? (
+              <TestimonialSkeleton />
+            ) : (
+              testimonials.length > 0 && (
+                <>
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, x: "100%" }}
@@ -342,6 +386,10 @@ export default function Home() {
                     <img
                       src={testimonials[index].profile_image_url}
                       alt=""
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      decoding="async"
                       className="h-10 w-10 rounded-full object-fit"
                     />
                     <div className="flex flex-col items-start justify-start">
@@ -376,6 +424,10 @@ export default function Home() {
                           key={i}
                           src={t.profile_image_url}
                           alt={""}
+                          width={32}
+                          height={32}
+                          loading="lazy"
+                          decoding="async"
                           className={`w-8 h-8 object-cover rounded-full`}
                         />
                       </div>
@@ -386,7 +438,8 @@ export default function Home() {
                     className="bg-secondary/10 rounded-full p-1 h-8 w-8 cursor-pointer"
                   />
                 </div>
-              </>
+                </>
+              )
             )}
           </motion.div>
         </div>
