@@ -14,11 +14,7 @@ const app = express();
 // Default to 5000 locally if PORT is not set in .env or the hosting environment
 const PORT = process.env.PORT || 5000;
 
-const allowedOrigins = [
-  "backend01musatechnologies36forzentrapay-km9u9ranh.vercel.app",
-  "http://localhost:5173",
-  "http://localhost:5000",
-];
+const allowedOrigins = (process.env.CORS_ORIGINS || "");
 
 // Allow production, local dev, and Vercel preview URLs for this project
 const corsOptions = {
