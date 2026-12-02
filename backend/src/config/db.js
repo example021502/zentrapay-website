@@ -1,9 +1,9 @@
-// Load local .env only when running outside hosted environments like Vercel
+// Load local environment variables when running outside Vercel
 if (!process.env.VERCEL) {
-  await import("dotenv/config");
+  require("dotenv").config();
 }
 
-import postgres from "postgres";
+const { Pool } = require("pg");
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -11,19 +11,24 @@ if (!connectionString) {
   throw new Error("DATABASE_URL is not set");
 }
 
-// Keep max connections low for serverless functions connecting via Supabase pooler
-const sql = postgres(connectionString, {
-  ssl: "require",
-  max: 1,
-  idle_timeout: 20,
-  connect_timeout: 10,
+// Configure SSL for Supabase Postgres and keep pool size small for serverless functions
+const pool = new Pool({
+  connectionString,
+  ssl: { rejectUnauthorized: false },
+  max: 2,
+  idleTimeoutMillis: 20000,
+  connectionTimeoutMillis: 10000,
 });
 
-// Helper supporting parameterized text queries ($1, $2...) for existing callers
-export async function query(text, params = []) {
-  const safeParams = Array.isArray(params) ? params : [params];
-  const rows = await sql.unsafe(text, safeParams);
-  return { rows, rowCount: rows.length };
-}
+// Log unexpected idle client errors instead of crashing the process
+pool.on("error", (err) => {
+  console.error("Unexpected PostgreSQL client error:", err);
+});
 
-export default sql;
+// Execute parameterized SQL queries ($1, $2, ...)
+const query = (text, params) => pool.query(text, params);
+
+module.exports = {
+  pool,
+  query,
+};
