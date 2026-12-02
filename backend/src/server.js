@@ -1,3 +1,4 @@
+// Load environment variables from .env into process.env
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
@@ -5,19 +6,43 @@ const morgan = require("morgan");
 // Every response here is JSON, and JSON compresses extremely well. Without
 // this the API ships raw JSON on every page load.
 const compression = require("compression");
-const PORT = process.env.PORT || 5000;
-const BASE_URL = process.env.BASE_URL || "http://localhost";
 
 const routes = require("./routes");
 const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
+// Default to 5000 locally if PORT is not set in .env or the hosting environment
+const PORT = process.env.PORT || 5000;
 
-const allowedOrigins = (process.env.CORS_ORIGIN || `${BASE_URL}:${PORT}`)
-  .split(",")
-  .map((o) => o.trim());
+const allowedOrigins = [
+  "https://zentrapay-website.vercel.app",
+  "http://localhost:5173",
+  "http://localhost:5000",
+];
 
-app.use(cors({ origin: allowedOrigins }));
+// Allow production, local dev, and Vercel preview URLs for this project
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow non-browser or same-origin requests that omit the Origin header
+    if (!origin) return callback(null, true);
+
+    const isExactMatch = allowedOrigins.includes(origin);
+    const isVercelPreview = /^https:\/\/zentrapay-website[a-z0-9-]*\.vercel\.app$/i.test(origin);
+
+    if (isExactMatch || isVercelPreview) {
+      return callback(null, true);
+    }
+
+    return callback(new Error(`Origin not allowed by CORS: ${origin}`));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
+
+app.use(cors(corsOptions));
+// Explicitly handle CORS preflight OPTIONS requests across all routes
+app.options(/.*/, cors(corsOptions));
+
 // Must be registered before express.json()/morgan so it can wrap the response.
 app.use(compression());
 app.use(express.json());
@@ -45,11 +70,11 @@ app.get("/health/db", async (_req, res) => {
 app.use("/api", routes);
 
 app.use((req, res) => {
-  res.status(404).json({ error: "Not founds" });
+  res.status(404).json({ error: "Not found" });
 });
 
 app.use(errorHandler);
 
 app.listen(PORT, () => {
-  console.log(`🚀 Zentrapay API listening on http://192.168.6.11:${PORT}`);
+  console.log(`🚀 Zentrapay API listening on port ${PORT}`);
 });

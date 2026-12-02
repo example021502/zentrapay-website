@@ -38,9 +38,9 @@ export default function Home() {
       .then((data) => {
         console.log("Fetched homepage data:", data);
         if (!isMounted) return;
-        setHighlights(data.highlights || []);
-        setApp_highlights(data.app_highlights || []);
-        setTestimonials(data.testimonials || []);
+        setHighlights(data.highlights ?? []);
+        setApp_highlights(data.app_highlights ?? []);
+        setTestimonials(data.testimonials ?? []);
       })
       .catch((err) => {
         if (isMounted) console.error("Error fetching homepage data:", err);
