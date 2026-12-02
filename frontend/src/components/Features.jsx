@@ -73,7 +73,7 @@ export default function Features() {
         >
           <img
             src={"https://i.ibb.co/DPtScC4Y/image.png"}
-            loading="lazy"
+            loading="eager"
             decoding="async"
             width={1200}
             height={800}
