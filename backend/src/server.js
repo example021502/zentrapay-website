@@ -25,10 +25,27 @@ app.use(express.json());
 // drops the rest, which is less I/O per request under load.
 app.use(morgan("tiny"));
 
+// Root route to confirm the Express app responds cleanly
+app.get("/", (_req, res) => {
+  res.status(200).json({ ok: true, service: "zentrapay-backend" });
+});
+
+// Database check route using the CommonJS db module
+app.get("/health/db", async (_req, res) => {
+  try {
+    const { query } = require("./config/db");
+    const { rows } = await query("SELECT NOW() AS now");
+    res.status(200).json({ ok: true, now: rows[0]?.now });
+  } catch (err) {
+    console.error("DB check error:", err);
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
 app.use("/api", routes);
 
 app.use((req, res) => {
-  res.status(404).json({ error: "Not found" });
+  res.status(404).json({ error: "Not founds" });
 });
 
 app.use(errorHandler);
