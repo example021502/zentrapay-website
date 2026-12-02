@@ -40,6 +40,7 @@ export default function Header() {
           <img
             src={imgSrc ?? imgPlaceholder}
             alt="logo"
+            loading="eager"
             // Above the fold, so it must load eagerly, but the intrinsic 40x40
             // stops the header row shifting once the bitmap arrives.
             width={40}
