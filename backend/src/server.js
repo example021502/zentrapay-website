@@ -14,7 +14,10 @@ const app = express();
 // Default to 5000 locally if PORT is not set in .env or the hosting environment
 const PORT = process.env.PORT || 5000;
 
-const allowedOrigins = (process.env.CORS_ORIGINS || "");
+const allowedOrigins = (process.env.CORS_ORIGINS || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 // Allow production, local dev, and Vercel preview URLs for this project
 const corsOptions = {
