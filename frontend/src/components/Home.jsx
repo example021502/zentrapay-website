@@ -101,15 +101,19 @@ export default function Home() {
 
   // Handle downloading the app by opening the appropriate store link
   const handleDownloading = async (platform) => {
-    const playStoreUrl =
-      "https://play.google.com/store/apps/details?id=com.zentrapay.app";
-    const appStoreUrl = "https://apps.apple.com/app/zentrapay/id123456789";
+    return alert("App download is currently unavailable. Please check back later.");
 
-    if (platform === "playstore") {
-      window.open(playStoreUrl, "_blank", "noopener,noreferrer");
-    } else if (platform === "appstore") {
-      window.open(appStoreUrl, "_blank", "noopener,noreferrer");
-    }
+    // TO BE IMPLEMENTED LATER
+
+    // const playStoreUrl =
+    //   "https://play.google.com/store/apps/details?id=com.zentrapay.app";
+    // const appStoreUrl = "https://apps.apple.com/app/zentrapay/id123456789";
+
+    // if (platform === "playstore") {
+    //   window.open(playStoreUrl, "_blank", "noopener,noreferrer");
+    // } else if (platform === "appstore") {
+    //   window.open(appStoreUrl, "_blank", "noopener,noreferrer");
+    // }
   };
 
   const iconStyles = "text-secondary font-light stroke-1";
