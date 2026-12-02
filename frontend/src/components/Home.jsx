@@ -36,6 +36,7 @@ export default function Home() {
 
     getHome()
       .then((data) => {
+        console.log("Fetched homepage data:", data);
         if (!isMounted) return;
         setHighlights(data.highlights || []);
         setApp_highlights(data.app_highlights || []);
