@@ -15,7 +15,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
-  "https://zentrapay-website.vercel.app",
+  "backend01musatechnologies36forzentrapay-km9u9ranh.vercel.app",
   "http://localhost:5173",
   "http://localhost:5000",
 ];
