@@ -100,7 +100,7 @@ export default function About() {
         >
           <img
             src={"https://i.ibb.co/nqVM6pXZ/a4df22d5df3a19ea8a65655462b1c1dc.jpg"}
-            loading="lazy"
+            loading="eager"
             decoding="async"
             width={752}
             height={564}
