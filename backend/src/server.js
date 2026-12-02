@@ -14,25 +14,27 @@ const app = express();
 // Default to 5000 locally if PORT is not set in .env or the hosting environment
 const PORT = process.env.PORT || 5000;
 
+// Parse comma-separated origins from environment variables and trim whitespace
 const allowedOrigins = (process.env.CORS_ORIGINS || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-// Allow production, local dev, and Vercel preview URLs for this project
+// Allow configured origins plus any zentrapay* Vercel preview/production deployment
 const corsOptions = {
   origin(origin, callback) {
     // Allow non-browser or same-origin requests that omit the Origin header
     if (!origin) return callback(null, true);
 
     const isExactMatch = allowedOrigins.includes(origin);
-    const isVercelPreview = /^https:\/\/zentrapay-website[a-z0-9-]*\.vercel\.app$/i.test(origin);
+    const isVercelPreview = /^https:\/\/zentrapay[a-z0-9-]*\.vercel\.app$/i.test(origin);
 
     if (isExactMatch || isVercelPreview) {
       return callback(null, true);
     }
 
-    return callback(new Error(`Origin not allowed by CORS: ${origin}`));
+    // Decline disallowed origins cleanly without triggering a 500 error handler
+    return callback(null, false);
   },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
