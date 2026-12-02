@@ -36,7 +36,6 @@ export default function Home() {
 
     getHome()
       .then((data) => {
-        console.log("Fetched homepage data:", data);
         if (!isMounted) return;
         setHighlights(data.highlights ?? []);
         setApp_highlights(data.app_highlights ?? []);
@@ -367,78 +366,78 @@ export default function Home() {
             ) : (
               testimonials.length > 0 && (
                 <>
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: "100%" }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, y: "100%" }}
-                  transition={{
-                    duration: 0.8,
-                    type: "tween",
-                    ease: "easeInOut",
-                  }}
-                  className="w-full p-4 rounded-xl bg-primary shadow-lg flex flex-col items-center justify-center mb-6"
-                >
-                  <p className="text-gray-600 line-clamp-3 rounded-lg overflow-hidden">
-                    <Quote className="mb-2" />
-                    {testimonials[index].message}
-                  </p>
-                  <div className="w-full text-xs font-semibold mt-8 gap-2 flex flex-wrap items-center justify-start">
-                    <img
-                      src={testimonials[index].profile_image_url}
-                      alt=""
-                      width={40}
-                      height={40}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-10 w-10 rounded-full object-fit"
-                    />
-                    <div className="flex flex-col items-start justify-start">
-                      <p>{testimonials[index].name}</p>
-                      <p className="text-xs italic font-light">
-                        {testimonials[index].profession}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                <div className="flex flex-row items-center justify-center gap-2">
-                  <ChevronLeft
-                    onClick={() => handleNavigation("left")}
-                    className="bg-secondary/10 rounded-full p-1 h-8 w-8 cursor-pointer"
-                  />
-                  <div
-                    ref={containerRef}
-                    className="flex flex-row w-60 shrink-0 overflow-x-auto p-2 items-center justify-center scrollbar-none"
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: "100%" }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, y: "100%" }}
+                    transition={{
+                      duration: 0.8,
+                      type: "tween",
+                      ease: "easeInOut",
+                    }}
+                    className="w-full p-4 rounded-xl bg-primary shadow-lg flex flex-col items-center justify-center mb-6"
                   >
-                    {testimonials.map((t, i) => (
-                      <div
-                        ref={(el) => (avatarRefs.current[i] = el)}
-                        key={t.id ?? `testimony-${i}`}
-                        onClick={() => setIndex(i)}
-                        className={`w-10 h-10 border-3 m-2 shrink-0 bg-gray-100 transition-all ease-in-out duration-150 rounded-full flex items-center justify-center cursor-pointer ${i === index
-                          ? "z-20 border-main scale-[1.2]"
-                          : "z-10 border-secondary"
-                          }`}
-                      >
-                        <img
-                          key={i}
-                          src={t.profile_image_url}
-                          alt={""}
-                          width={32}
-                          height={32}
-                          loading="lazy"
-                          decoding="async"
-                          className={`w-8 h-8 object-cover rounded-full`}
-                        />
+                    <p className="text-gray-600 line-clamp-3 rounded-lg overflow-hidden">
+                      <Quote className="mb-2" />
+                      {testimonials[index].message}
+                    </p>
+                    <div className="w-full text-xs font-semibold mt-8 gap-2 flex flex-wrap items-center justify-start">
+                      <img
+                        src={testimonials[index].profile_image_url}
+                        alt=""
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-10 w-10 rounded-full object-fit"
+                      />
+                      <div className="flex flex-col items-start justify-start">
+                        <p>{testimonials[index].name}</p>
+                        <p className="text-xs italic font-light">
+                          {testimonials[index].profession}
+                        </p>
                       </div>
-                    ))}
+                    </div>
+                  </motion.div>
+
+                  <div className="flex flex-row items-center justify-center gap-2">
+                    <ChevronLeft
+                      onClick={() => handleNavigation("left")}
+                      className="bg-secondary/10 rounded-full p-1 h-8 w-8 cursor-pointer"
+                    />
+                    <div
+                      ref={containerRef}
+                      className="flex flex-row w-60 shrink-0 overflow-x-auto p-2 items-center justify-center scrollbar-none"
+                    >
+                      {testimonials.map((t, i) => (
+                        <div
+                          ref={(el) => (avatarRefs.current[i] = el)}
+                          key={t.id ?? `testimony-${i}`}
+                          onClick={() => setIndex(i)}
+                          className={`w-10 h-10 border-3 m-2 shrink-0 bg-gray-100 transition-all ease-in-out duration-150 rounded-full flex items-center justify-center cursor-pointer ${i === index
+                            ? "z-20 border-main scale-[1.2]"
+                            : "z-10 border-secondary"
+                            }`}
+                        >
+                          <img
+                            key={i}
+                            src={t.profile_image_url}
+                            alt={""}
+                            width={32}
+                            height={32}
+                            loading="lazy"
+                            decoding="async"
+                            className={`w-8 h-8 object-cover rounded-full`}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                    <ChevronRight
+                      onClick={() => handleNavigation("right")}
+                      className="bg-secondary/10 rounded-full p-1 h-8 w-8 cursor-pointer"
+                    />
                   </div>
-                  <ChevronRight
-                    onClick={() => handleNavigation("right")}
-                    className="bg-secondary/10 rounded-full p-1 h-8 w-8 cursor-pointer"
-                  />
-                </div>
                 </>
               )
             )}
