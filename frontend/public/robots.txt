@@ -1,0 +1,5 @@
+# Allow search engines to crawl public pages and locate the XML sitemap
+User-agent: *
+Allow: /
+
+Sitemap: https://zentrapay-navy.vercel.app/sitemap.xml
