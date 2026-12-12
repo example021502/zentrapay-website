@@ -48,7 +48,7 @@ export default function Header() {
             decoding="async"
             className="h-10 w-10 rounded-full object-cover flex items-center justify-center"
           />
-          <h1 className="text-lg font-bold">ZentrapPay</h1>
+          <h1 className="text-lg font-bold">Zentrapay</h1>
         </div>
         <div className="hidden sm:flex flex-2 items-center justify-center space-x-2">
           {buttons.map((b, i) => (
